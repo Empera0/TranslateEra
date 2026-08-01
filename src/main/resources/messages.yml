@@ -1,0 +1,34 @@
+# ===========================================================================
+#  TranslateEra - messages (supports '&' colour codes)
+#  Placeholders are written like {code}, {name}, {state}, {text}.
+# ===========================================================================
+
+no-permission: "&cYou don't have permission to do that."
+reloaded: "&aTranslateEra reloaded."
+players-only: "&cThis command can only be used by players."
+
+translation-enabled: "&aTranslation enabled."
+translation-disabled: "&eTranslation disabled. You'll see messages in their original language."
+set-usage: "&cUsage: /lang set <code>  (e.g. tr, en, de)"
+language-set: "&aTarget language set to: &f{code}"
+language-reset: "&aLanguage reset to your Minecraft client language (&f{code}&a)."
+
+status-translation: "&7Translation: {state}"
+status-language: "&7Target language: &b{code} &8{source}"
+state-on: "&aON"
+state-off: "&cOFF"
+source-manual: "(manual)"
+source-client: "(client language)"
+
+usage-header: "&bTranslateEra commands:"
+usage-onoff: "&7  /lang on|off  &8- &7enable/disable translation"
+usage-set: "&7  /lang set <code>  &8- &7pick a language manually"
+usage-reset: "&7  /lang reset  &8- &7back to client language"
+usage-status: "&7  /lang status  &8- &7show current settings"
+usage-list: "&7  /lang list  &8- &7list supported languages"
+
+list-header: "&bSupported languages:"
+list-entry: "&7  {code} &8- &f{name}"
+
+# Shown when hovering a translated message. {text} is the original message.
+hover-original: "&7Original: &f{text}"

@@ -1,0 +1,70 @@
+# ===========================================================================
+#  TranslateEra - configuration
+# ===========================================================================
+
+# Which translation provider to use: "libretranslate" | "gemini" | "groq"
+#   libretranslate -> self-hosted, unlimited, medium quality
+#   gemini         -> Google Gemini, free tier, high quality
+#   groq           -> Groq (Llama), free tier, very fast, generous limits
+provider: libretranslate
+
+# --- LibreTranslate (self-hosted) ---
+# Docker: docker run -it -p 5000:5000 libretranslate/libretranslate
+libretranslate:
+  url: "http://localhost:5000"
+  # Set this only if your LibreTranslate instance requires an API key; otherwise leave empty.
+  api-key: ""
+
+# --- Google Gemini (free tier, high quality) ---
+# Get an API key: https://aistudio.google.com/app/apikey
+gemini:
+  api-key: ""
+  model: "gemini-2.0-flash"
+
+# --- Groq (free tier, very fast) ---
+# Get an API key: https://console.groq.com/keys
+groq:
+  api-key: ""
+  model: "llama-3.1-8b-instant"
+
+# --- Fallback chain ---
+# If the primary provider above fails (down, rate-limited, ...), these are tried in
+# order. Providers with an empty API key are skipped automatically.
+fallback:
+  order: [groq, gemini, libretranslate]
+
+# --- Chat line format ---
+# Because signed chat forces us to re-send messages, other chat plugins' formatting
+# no longer applies. Reproduce your format here.
+# Placeholders: {player}, {message}, and any %PlaceholderAPI% if that plugin is installed.
+format:
+  chat: "{player}: {message}"
+  # Optional tag shown before translated messages, e.g. "&7[T] "
+  translated-tag: ""
+
+# --- Content protection ---
+# Do not translate these; they are masked before translation and restored after.
+protect:
+  urls: true
+  coordinates: true
+  mentions: true          # @name style mentions
+  player-names: true      # online player names (e.g. "TestAccount" stays as-is)
+
+translation:
+  # Should translation be ON by default for new players?
+  enabled-by-default: true
+
+  # The same phrases repeat a lot in chat, so translations are cached.
+  cache:
+    max-size: 50000
+    expire-after-write-minutes: 360
+
+  # Messages longer than this are not translated (spam/performance guard); the original is delivered.
+  max-message-length: 256
+
+  # Per-player anti-spam: if a player chats again within this many milliseconds, the
+  # message is delivered untranslated (protects API quota). 0 disables this.
+  cooldown-ms: 0
+
+# Send anonymous usage statistics to bStats (https://bstats.org). Set to false to opt out.
+metrics: true

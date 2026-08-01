@@ -1,0 +1,22 @@
+name: TranslateEra
+version: '${project.version}'
+main: org.empera.translateera.TranslateEra
+api-version: '1.21'
+author: empera
+description: Automatically translates chat messages into each player's language.
+folia-supported: true
+softdepend: [PlaceholderAPI]
+
+commands:
+  lang:
+    description: Manage your translation settings (toggle on/off, pick a language).
+    usage: /lang <on|off|set|reset|status>
+    aliases: [translate, dil]
+
+permissions:
+  translateera.use:
+    description: Allows using the /lang command.
+    default: true
+  translateera.admin:
+    description: Allows admin actions such as /lang reload.
+    default: op

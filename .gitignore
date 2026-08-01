@@ -1,0 +1,10 @@
+# Maven build output
+target/
+
+# Plugin runtime data (if run from the project directory)
+plugins/
+*.db
+
+# OS junk
+.DS_Store
+Thumbs.db
